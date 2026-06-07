@@ -6,7 +6,7 @@
         @click="showMenu = !showMenu">
         <m-svg-icon class="w-1.5 h-1.5 " name="hamburger" />
       </li>
-      <li @click="changeIndex(index)" :ref="setItemRef(index)" v-for="(item, index) in categoryList" :key="index"
+      <li @click="changeIndex(index)" :ref="setItemRef(index)" v-for="(item, index) in categories" :key="index"
         :class="currentIndex === index ? 'text-white' : 'text-gray-600'"
         class="z-1 flex-shrink-0 px-1.5 py-0.5 text-xs hover:bg-gray-100 rounded-md cursor-pointer duration-200 last:mr-4">
         {{ item?.name }}
@@ -17,7 +17,7 @@
     <div class="flex h-60 flex-col">
       <div class="w-full shrink-0 bg-white p-1 text-base">全部分类</div>
       <ul class="min-h-0 flex-1 overflow-y-auto p-1">
-        <li @click="changeIndex(index)" v-for="(item, index) in categoryList" :key="index"
+        <li @click="changeIndex(index)" v-for="(item, index) in categories" :key="index"
           class="z-1 flex-shrink-0  py-1 text-sm hover:bg-gray-100 rounded-md cursor-pointer duration-200 last:mr-4">
           {{ item?.name }}
         </li>
@@ -28,12 +28,11 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-const props = defineProps({
-  categoryList: {
-    type: Array,
-    default: () => []
-  }
-})
+import { storeToRefs } from 'pinia'
+import { useCategoryStore } from '@/store/categoryStore/index'
+
+const categoryStore = useCategoryStore()
+const { categories } = storeToRefs(categoryStore)
 
 const currentIndex = ref(0)
 
@@ -58,6 +57,7 @@ const setItemRef = (index: number) => (el: HTMLElement) => {
 const changeIndex = (index: number) => {
   currentIndex.value = index
   showMenu.value = false
+  itemRefs.value?.[index]?.scrollIntoView({ behavior: 'smooth', inline: 'center' })
 }
 
 const showMenu = ref(false)

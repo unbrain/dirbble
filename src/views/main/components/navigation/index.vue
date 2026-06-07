@@ -1,7 +1,7 @@
 <template>
   <div>
-    <MobileNavigation v-if="isMobile" :categoryList="categoryList" />
-    <PcNavigation v-else :categoryList="categoryList" />
+    <MobileNavigation v-if="isMobile" />
+    <PcNavigation v-else  />
   </div>
 </template>
 
@@ -10,15 +10,11 @@ import { isMobile } from '@/utils/flexible'
 import MobileNavigation from './mobile/index.vue'
 import PcNavigation from './pc/index.vue';
 
-import { ref, onMounted } from 'vue';
-import { getCategoryList } from '@/api/category';
-import { ALL_CATEGORY_ITEM } from '@/constant';
-
-const categoryList = ref([]);
+import { onMounted } from 'vue';
+import { useCategoryStore } from '@/store/categoryStore/index'
 
 onMounted(() => {
-  getCategoryList().then(res => {
-    categoryList.value = [ALL_CATEGORY_ITEM, ...(res.data?.categorys || [])];
-  });
+  const categoryStore = useCategoryStore();
+  categoryStore.fetchCategories();
 });
 </script>

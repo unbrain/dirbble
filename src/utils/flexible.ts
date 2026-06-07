@@ -9,6 +9,7 @@ export const isMobile = computed(() => {
 });
 
 export const useRem = () => {
+  if (!isMobile.value) return
   const MAX_FONT_SIZE = 40;
 
   // Set once immediately so initial render uses the expected rem baseline.
