@@ -5,7 +5,7 @@
         <div v-if="model" class="w-screen h-screen bg-black/50 z-40 fixed left-0 top-0" @click="close"></div>
       </Transition>
       <Transition name="popup-down-up">
-        <div v-if="model" class="w-screen left-0 bottom-0 bg-white fixed z-50 rounded-t-lg overflow-hidden">
+        <div v-if="model" class="w-screen left-0 bottom-0 bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100 fixed z-50 rounded-t-lg overflow-hidden">
           <slot />
         </div>
       </Transition>

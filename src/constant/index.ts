@@ -50,3 +50,10 @@ export const DEFAULT_CATEGORY_ITEM = [ALL_CATEGORY_ITEM, {
     "name": "人文艺术",
     "urlname": "art"
   },];
+
+export const THEME_LIGHT = 'THEME_LIGHT';
+export const THEME_DARK = 'THEME_DARK';
+export const THEME_SYSTEM = 'THEME_SYSTEM';
+
+export const THEME_VALUES = [THEME_LIGHT, THEME_DARK, THEME_SYSTEM] as const;
+export type Theme = (typeof THEME_VALUES)[number];

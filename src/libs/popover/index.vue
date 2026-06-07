@@ -18,7 +18,7 @@
 			<div
 				v-if="hasContent && currentVisible"
 				role="dialog"
-				class="absolute z-50 min-w-max rounded-xl border border-zinc-100 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.12)]"
+				class="overflow-hidden absolute z-50 min-w-max rounded-xl border border-zinc-100 dark:border-zinc-700 bg-white dark:bg-zinc-800 shadow-[0_12px_32px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)]"
 				:class="contentClass"
 				:style="contentStyle"
 				@click.stop
